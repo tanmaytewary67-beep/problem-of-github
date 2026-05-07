@@ -1,0 +1,29 @@
+def min_operations_to_equalize(arr, k):
+    # Check if all elements have same remainder when divided by k
+    remainder = arr[0] % k
+
+    for num in arr:
+        if num % k != remainder:
+            return -1
+
+    # Sort array
+    arr.sort()
+
+    # Median minimizes total operations
+    target = arr[len(arr) // 2]
+
+    operations = 0
+
+    for num in arr:
+        operations += abs(num - target) // k
+
+    return operations
+
+
+# Input
+n = int(input())
+arr = list(map(int, input().split()))
+k = int(input())
+
+# Output
+print(min_operations_to_equalize(arr, k))

@@ -1,0 +1,43 @@
+def max_cyclic_substring_sum(s):
+    n = len(s)
+
+    # Double the string to handle cyclic substrings
+    s = s + s
+
+    left = 0
+    max_sum = 0
+    current_sum = 0
+
+    # Store last position of characters
+    last_seen = {}
+
+    for right in range(len(s)):
+        ch = s[right]
+
+        # If duplicate character exists in current window
+        if ch in last_seen and last_seen[ch] >= left:
+            # Remove characters until duplicate is removed
+            while left <= last_seen[ch]:
+                current_sum -= (ord(s[left]) - ord('a') + 1)
+                left += 1
+
+        # Window size cannot exceed original string length
+        while right - left + 1 > n:
+            current_sum -= (ord(s[left]) - ord('a') + 1)
+            left += 1
+
+        # Add current character
+        current_sum += (ord(ch) - ord('a') + 1)
+        last_seen[ch] = right
+
+        # Update maximum sum
+        max_sum = max(max_sum, current_sum)
+
+    return max_sum
+
+
+# Input
+s = input().strip()
+
+# Output
+print(max_cyclic_substring_sum(s))
